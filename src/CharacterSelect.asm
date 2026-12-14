@@ -297,7 +297,7 @@ scope CharacterSelect {
     dw  0xE2C0 + 0x200                      // 0x59 - DONKEY KONG JR
     dw  0xD7E0 + 0x200                      // 0x5A - BOSHI
     dw  0xC380 + 0x200                      // 0x5B - RAICHU
-    dw  0x22B00 + 0x200                     // 0x5C - ARMORED MEWTWO
+    dw  0x22F00 + 0x200                     // 0x5C - ARMORED MEWTWO
 
     // REMIX POLYGONS
     dw  0x4550 + 0x200                      // NWARIO
