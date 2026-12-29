@@ -546,7 +546,7 @@ Character.edit_action_parameters(CBDEDEDE, Action.LandingAirX,            File.D
     OS.patch_end()
 
     // Set default costumes
-    Character.set_default_costumes(Character.id.CBDEDEDE, 0, 1, 2, 5, 0, 3, 4)
+    Character.set_default_costumes(Character.id.CBDEDEDE, 0, 1, 2, 5, 1, 3, 4)
     Teams.add_team_costume(YELLOW, CBDEDEDE, 0x2)
 
     // Set default costume shield colors

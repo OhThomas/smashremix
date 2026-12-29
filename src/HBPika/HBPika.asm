@@ -19,4 +19,10 @@ scope HBPika {
     dh {MIDI.id.POKEFLOATS}
     OS.patch_end()
 
+    // Set default costumes
+    Character.set_default_costumes(Character.id.HBPIKA, 0, 1, 2, 3, 1, 3, 0)
+    Teams.add_team_costume(YELLOW, HBPIKA, 0x2)
+
+    // Set default costume shield colors
+    Character.set_costume_shield_colors(HBPIKA, GREEN, ORANGE, PURPLE, BLUE, NA, NA, NA, NA)
 }

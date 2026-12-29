@@ -616,8 +616,9 @@ scope PikaShared {
     OS.align(16)
     thunder_anim_struct_hbpika:
     dw  0x020F0000
-    dw  Character.HBPIKA_file_4_ptr
-    OS.copy_segment(0xA9A2C, 0x20)
+    dw Character.HBPIKA_file_4_ptr
+    dw 0x1C000000; dw 0x00000000; dw 0x80101A08; dw 0x80101AA8; 
+    dw 0x000095D0; dw 0x00009440; dw 0x00000000; dw 0x00000000;
 
     OS.align(16)
     thunder_special_struct_1_hbpika:
@@ -633,17 +634,14 @@ scope PikaShared {
     dw Character.HBPIKA_file_1_ptr
     OS.copy_segment(0x103BA0, 0x40)
 
-    // RAICHU (vvv NEED TO CHANGE thunder_anim_struct_raichu vvv)
-    // currently using Headband Pikachu Character file in file_9_ptr
-    // because the Raichu Character file isn't formatted properly to
-    // work with this. Fix then change 156E.txt back, drop
-    // Headband Pikachu Character file in the define_character call
-    // and change thunder_anim_struct_raichu to use file_4_ptr 
+    // RAICHU 
+
     OS.align(16)
     thunder_anim_struct_raichu:
     dw  0x020F0000
-    dw  Character.RAICHU_file_9_ptr
-    OS.copy_segment(0xA9A2C, 0x20)
+    dw  Character.RAICHU_file_4_ptr
+    dw 0x1C000000; dw 0x00000000; dw 0x80101A08; dw 0x80101AA8; 
+    dw 0x00005B40; dw 0x00005B60; dw 0x00000000; dw 0x00000000;
 
     OS.align(16)
     thunder_special_struct_1_raichu:
