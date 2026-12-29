@@ -542,6 +542,46 @@ scope CharEnvColor {
         lo_alpha:;   create_custom_display_list(RENDER_MODE_ALPHA)
     }
 
+     // Raichu's L ear
+     scope custom_display_lists_struct_raichu_ear_0: {
+          dw OS.FALSE     // 0x0000: initialized flag, high poly
+          dw hi_default   // 0x0004: pointer to default custom hi poly display list, or 0
+          dw hi_alpha     // 0x0008: pointer to alpha custom hi poly display list, or 0
+          dh 0x091C       // 0x000C: offset to part 0x9 in player struct
+          dh 0x0030       // 0x000E: offset to 1st set render mode command for high poly
+          dh 0x00E8       // 0x0010: offset to 2nd set render mode command for high poly, or -1
+          dh 0xFFFF       // 0x0012: offset to 3rd set render mode command for high poly, or -1
+          dw OS.FALSE     // 0x0014: initialized flag, low poly
+          dw hi_default   // 0x0018: low poly uses the same model as high poly
+          dw hi_alpha     // 0x001C: ~
+          dh 0x091C       // 0x0020: offset to part 0x9 in player struct
+          dh 0x0030       // 0x0022: offset to 1st set render mode command for low poly
+          dh 0x00E8       // 0x0024: offset to 2nd set render mode command for low poly, or -1
+          dh 0xFFFF       // 0x0026: offset to 3rd set render mode command for low poly, or -1
+          hi_default:; create_custom_display_list(0xC4113878, RENDER_MODE_DEFAULT)
+          hi_alpha:;   create_custom_display_list(RENDER_MODE_ALPHA, RENDER_MODE_ALPHA)
+     }
+ 
+     // Raichu's R ear
+     scope custom_display_lists_struct_raichu_ear_1: {
+          dw OS.FALSE     // 0x0000: initialized flag, high poly
+          dw hi_default   // 0x0004: pointer to default custom hi poly display list, or 0
+          dw hi_alpha     // 0x0008: pointer to alpha custom hi poly display list, or 0
+          dh 0x0920       // 0x000C: offset to part 0xA in player struct
+          dh 0x00F8       // 0x000E: offset to 1st set render mode command for high poly
+          dh 0x01B0       // 0x0010: offset to 2nd set render mode command for high poly, or -1
+          dh 0xFFFF       // 0x0012: offset to 3rd set render mode command for high poly, or -1
+          dw OS.FALSE     // 0x0014: initialized flag, low poly
+          dw hi_default   // 0x0018: low poly uses the same model as high poly
+          dw hi_alpha     // 0x001C: ~
+          dh 0x0920       // 0x0020: offset to part 0xA in player struct
+          dh 0x00F8       // 0x0022: offset to 1st set render mode command for low poly
+          dh 0x01B0       // 0x0024: offset to 2nd set render mode command for low poly, or -1
+          dh 0xFFFF       // 0x0026: offset to 3rd set render mode command for low poly, or -1
+          hi_default:; create_custom_display_list(0xC4113878, RENDER_MODE_DEFAULT)
+          hi_alpha:;   create_custom_display_list(RENDER_MODE_ALPHA, RENDER_MODE_ALPHA)
+     }
+
     // Peach's earring, with crown
     scope custom_display_lists_struct_peach: {
         dw OS.FALSE     // 0x0000: initialized flag, high poly
@@ -1063,10 +1103,27 @@ scope CharEnvColor {
         beq     t2, t9, _fix_kirby          // skip to fixing KIRBY
         lli     t9, Character.id.JKIRBY
         beq     t2, t9, _fix_kirby          // skip to fixing JKIRBY
+        lli     t9, Character.id.RAICHU
+        li      v0, custom_display_lists_struct_raichu_ear_0
+        beq     t2, t9, _fix_raichu         // skip to fixing RAICHU
         nop
         b       _return                     // skip if no fixing necessary
         nop
 
+        _fix_raichu:
+        addiu   sp, sp, -0x0010             // allocate stack space
+        sw      t1, 0x0004(sp)              // save return address
+
+        li      t1, _fix_raichu_2           // t1 is the address to return to
+        b       _fix
+        nop
+
+        _fix_raichu_2:
+        li      v0, custom_display_lists_struct_raichu_ear_1
+        lw      t1, 0x0004(sp)              // t1 = return address
+        b       _fix
+        addiu   sp, sp, 0x0010              // deallocate stack space
+        
         _fix_gnd:
         addiu   sp, sp, -0x0010             // allocate stack space
         sw      t1, 0x0004(sp)              // save return address
@@ -1490,7 +1547,21 @@ scope CharEnvColor {
         lli     a2, Character.id.JKIRBY
         beq     a0, a2, _clear_kirby        // if JKIRBY, clear JKIRBY's custom display lists
         nop
+        li      a1, custom_display_lists_struct_raichu_ear_0
+        lli     a2, Character.id.RAICHU
+        beq     a0, a2, _clear_raichu       // if RAICHU, clear RAICHU's custom display lists
+        nop
         b       _end                        // otherwise, skip
+        nop
+
+        _clear_raichu:
+        // clear extra display lists for Raichu
+        sw      r0, 0x0000(a1)              // clear high poly initialized flag
+        sw      r0, 0x0014(a1)              // clear low poly initialized flag
+        
+        // left and right ears
+        li      a1, custom_display_lists_struct_raichu_ear_1
+        b       _clear
         nop
 
         _clear_gnd:

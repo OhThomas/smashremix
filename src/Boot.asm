@@ -167,7 +167,7 @@ scope Boot {
     }
 
     // string_version:; String.insert("Smash Remix v2.0.0")
-    string_version:; String.insert("San Antonio v2.0.1+SA.7.1")
+    string_version:; String.insert("San Antonio v2.0.1+SA.7.2")
 
     // @ Description
     // Use larger logo black backsplash
