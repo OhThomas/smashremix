@@ -283,7 +283,7 @@ scope CharacterSelect {
     // COSTUMES
     dw  0x193D0 + 0x200                     // 0x4D - COWBOY DEDEDE
     dw  0xA530 + 0x200                      // 0x4E - PIKACHU w/ HEADBAND
-    dw  0x8C40 + 0x200                      // 0x4F - FOX w/ HEADPHONES
+    dw  0x8DB0 + 0x200                      // 0x4F - FOX w/ HEADPHONES
     dw  0x8A90 + 0x200                      // 0x50 - LUIGI w/ DALE HAT
     dw  0x8860 + 0x200                      // 0x51 - JIGGLYPUFF w/ MICROPHONE
     dw  0x13C00 + 0x1BE0 + 0x200            // 0x52 - COWBOY GOEMON

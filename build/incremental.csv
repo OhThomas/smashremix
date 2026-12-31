@@ -6,7 +6,7 @@ ADD,,.\original\1552.bin,0,0008,3FFFC,,2
 ADD,,.\original\1553.bin,1,0330,0000,.\original\1553.txt,2
 ADD,,.\original\1554.bin,0,0004,67A4,.\original\1554.txt,2
 ADD,,.\original\1555.bin,1,0140,0000,.\original\1555.txt,2
-ADD,,.\original\1556.bin,0,0004,6364,.\original\1556.txt,2
+ADD,,.\original\1556.bin,0,0004,6384,.\original\1556.txt,2
 ADD,,.\original\1557.bin,1,0114,0000,.\original\1557.txt,2
 ADD,,.\original\1558.bin,0,0008,5E94,.\original\1558.txt,2
 ADD,,.\original\1559.bin,1,02C0,0000,.\original\1559.txt,2
