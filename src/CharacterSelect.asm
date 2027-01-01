@@ -286,7 +286,7 @@ scope CharacterSelect {
     dw  0x8DB0 + 0x200                      // 0x4F - FOX w/ HEADPHONES
     dw  0x8A90 + 0x200                      // 0x50 - LUIGI w/ DALE HAT
     dw  0x8B30 + 0x200                      // 0x51 - JIGGLYPUFF w/ MICROPHONE
-    dw  0x13C00 + 0x1BE0 + 0x200            // 0x52 - COWBOY GOEMON
+    dw  0x13E00 + 0x1BE0 + 0x200            // 0x52 - COWBOY GOEMON
     dw  0x16C50 + 0x200                     // 0x53 - GANONDORF w/ LINK MASK
     dw  0x128B0 + 0x200                     // 0x54 - LINK w/ MAJORA MASK
     dw  0x80D0 + 0x200                      // 0x55 - COWBOY PEPPY
