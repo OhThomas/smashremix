@@ -1826,6 +1826,7 @@ scope Costumes {
     include "costumes/Boshi.asm"
     include "costumes/HPFox.asm"
     include "costumes/DLuigi.asm"
+    include "costumes/MJLink.asm"
 
     // @ Description
     // Revises attribute location within main file to adjust for Polygon Characters and Metal Mario's new costumes
