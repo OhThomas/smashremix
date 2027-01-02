@@ -203,7 +203,7 @@ scope CBPeppy {
 
     // Set default costumes
     Character.set_default_costumes(Character.id.CBPEPPY, 0, 1, 4, 5, 1, 3, 2)
-    Teams.add_team_costume(YELLOW, CBPEPPY, 0x0)
+    Teams.add_team_costume(YELLOW, CBPEPPY, 0x5)
 
     // Patches for full charge Neutral B effect removal.
     Character.table_patch_start(gfx_routine_end, Character.id.CBPEPPY, 0x4)
@@ -221,7 +221,7 @@ scope CBPeppy {
     OS.patch_end()
 
     // Shield colors for costume matching
-    Character.set_costume_shield_colors(CBPEPPY, BROWN, RED, BROWN, AZURE, BLACK, ORANGE, NA, NA)
+    Character.set_costume_shield_colors(CBPEPPY, BROWN, RED, GREEN, AZURE, BLACK, YELLOW, NA, NA)
 
     // Set action strings
     Character.table_patch_start(action_string, Character.id.CBPEPPY, 0x4)

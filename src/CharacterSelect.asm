@@ -289,7 +289,7 @@ scope CharacterSelect {
     dw  0x13E00 + 0x1BE0 + 0x200            // 0x52 - COWBOY GOEMON
     dw  0x16E90 + 0x200                     // 0x53 - GANONDORF w/ LINK MASK
     dw  0x12A00 + 0x200                     // 0x54 - LINK w/ MAJORA MASK
-    dw  0x80D0 + 0x200                      // 0x55 - COWBOY PEPPY
+    dw  0x8610 + 0x200                      // 0x55 - COWBOY PEPPY
     dw  0x17900 + 0x200                     // 0x56 - PUMPKIN SONIC
     dw  0x123C0 + 0x200                     // 0x57 - METAL SONIC
     dw  0x197D0 + 0x200                     // 0x58 - ISAAC
